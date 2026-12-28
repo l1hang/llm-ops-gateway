@@ -1,15 +1,27 @@
 /**
- * EdgeOne Pages 边缘无状态 BYOK LLM 代理函数
+ * EdgeOne Pages 边缘无状态 BYOK LLM 代理函数（零跨目录依赖，完全自包含）
  * - 零落盘、零日志打印任何用户 API Key
  * - 强制 HTTPS + 白名单域名 + 内网 IP 拦截（防 SSRF）
  * - 单实例滑动窗口限流 + 上游超时熔断 + 真实错误透传（No Silent Fallback）
  */
 
-import { validateByokUpstreamUrl } from '../../../packages/gateway-core/src/security';
-
 interface EdgeRequestContext {
   request: Request;
 }
+
+const ALLOWED_BYOK_HOSTS = new Set<string>([
+  'api.deepseek.com',
+  'api.siliconflow.cn',
+  'dashscope.aliyuncs.com',
+  'open.bigmodel.cn',
+  'api.moonshot.cn',
+  'ark.cn-beijing.volces.com',
+  'api.openai.com',
+  'openrouter.ai',
+]);
+
+const PRIVATE_HOST_REGEX =
+  /^(localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[0-1])\.|0\.0\.0\.0|\[::1\]|.*\.local$)/i;
 
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX = 40;
@@ -30,6 +42,43 @@ function jsonResponse(status: number, payload: unknown): Response {
       ...CORS_HEADERS,
     },
   });
+}
+
+function validateByokUpstreamUrl(rawUrl: string): {
+  ok: boolean;
+  normalizedUrl?: string;
+  reason?: string;
+} {
+  let parsed: URL;
+  try {
+    parsed = new URL(rawUrl.trim());
+  } catch {
+    return { ok: false, reason: '目标 baseUrl 不是合法 URL。' };
+  }
+
+  if (parsed.protocol !== 'https:') {
+    return { ok: false, reason: '公网 BYOK 代理仅允许 HTTPS 上游地址。' };
+  }
+
+  const host = parsed.hostname.toLowerCase();
+  if (PRIVATE_HOST_REGEX.test(host)) {
+    return {
+      ok: false,
+      reason: '安全拦截（SSRF 防护）：禁止访问本地或内网地址。',
+    };
+  }
+
+  if (!ALLOWED_BYOK_HOSTS.has(host)) {
+    return {
+      ok: false,
+      reason: `域名 ${host} 不在公网 BYOK 白名单内。`,
+    };
+  }
+
+  return {
+    ok: true,
+    normalizedUrl: parsed.toString().replace(/\/+$/, ''),
+  };
 }
 
 function checkRateLimit(ip: string): boolean {
@@ -86,7 +135,12 @@ export async function onRequestPost(
     });
   }
 
-  if (!body.baseUrl || !body.apiKey || !body.model || !Array.isArray(body.messages)) {
+  if (
+    !body.baseUrl ||
+    !body.apiKey ||
+    !body.model ||
+    !Array.isArray(body.messages)
+  ) {
     return jsonResponse(400, {
       error: {
         code: 'missing_required_fields',
@@ -109,7 +163,10 @@ export async function onRequestPost(
     ? urlCheck.normalizedUrl
     : `${urlCheck.normalizedUrl}/chat/completions`;
 
-  const timeoutMs = Math.min(25_000, Math.max(2_000, Number(body.timeoutMs) || 12_000));
+  const timeoutMs = Math.min(
+    25_000,
+    Math.max(2_000, Number(body.timeoutMs) || 12_000),
+  );
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
