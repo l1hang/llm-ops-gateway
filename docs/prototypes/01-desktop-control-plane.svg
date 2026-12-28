@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760">
+  <defs>
+    <linearGradient id="areaCyan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="areaEmerald" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1280" height="760" fill="#0B0E14"/>
+
+  <!-- Left Sidebar -->
+  <rect width="212" height="760" fill="#0E131D"/>
+  <line x1="212" y1="0" x2="212" y2="760" stroke="#1F2937" stroke-width="1"/>
+
+  <!-- Brand -->
+  <rect x="20" y="18" width="28" height="28" rx="7" fill="#06B6D4" fill-opacity="0.16" stroke="#06B6D4" stroke-width="1.2"/>
+  <path d="M29 32 L34 26 L39 32 L34 38 Z" fill="none" stroke="#22D3EE" stroke-width="1.6"/>
+  <circle cx="34" cy="32" r="2" fill="#22D3EE"/>
+  <text x="56" y="30" fill="#F8FAFC" font-family="-apple-system,PingFang SC,sans-serif" font-size="13" font-weight="700">LLM Ops Gateway</text>
+  <text x="56" y="44" fill="#64748B" font-family="ui-monospace,SFMono-Regular,monospace" font-size="10">v0.1 · control-plane</text>
+
+  <!-- Nav items -->
+  <rect x="12" y="72" width="188" height="34" rx="7" fill="#06B6D4" fill-opacity="0.12" stroke="#06B6D4" stroke-opacity="0.35"/>
+  <circle cx="30" cy="89" r="3.5" fill="#22D3EE"/>
+  <text x="44" y="93" fill="#E2E8F0" font-family="-apple-system,PingFang SC,sans-serif" font-size="12.5" font-weight="600">观测总览</text>
+
+  <g fill="#94A3B8" font-family="-apple-system,PingFang SC,sans-serif" font-size="12.5">
+    <text x="44" y="131">演练与故障注入</text>
+    <text x="44" y="167">Trace 瀑布流</text>
+    <text x="44" y="203">虚拟 Key 与预算</text>
+    <text x="44" y="239">路由与 Fallback 链</text>
+    <text x="44" y="275">Prompt 与 A/B 评测</text>
+    <text x="44" y="311">PII 安全审计</text>
+  </g>
+  <g fill="#475569">
+    <rect x="26" y="124" width="8" height="8" rx="2"/>
+    <rect x="26" y="160" width="8" height="8" rx="2"/>
+    <rect x="26" y="196" width="8" height="8" rx="2"/>
+    <rect x="26" y="232" width="8" height="8" rx="2"/>
+    <rect x="26" y="268" width="8" height="8" rx="2"/>
+    <rect x="26" y="304" width="8" height="8" rx="2"/>
+  </g>
+
+  <!-- Sidebar bottom card -->
+  <rect x="14" y="656" width="184" height="84" rx="8" fill="#111622" stroke="#1F2937"/>
+  <circle cx="28" cy="676" r="3.5" fill="#10B981"/>
+  <text x="38" y="680" fill="#CBD5E1" font-family="-apple-system,PingFang SC,sans-serif" font-size="11" font-weight="600">本机沙盒已隔离</text>
+  <text x="24" y="700" fill="#64748B" font-family="-apple-system,PingFang SC,sans-serif" font-size="10.5">状态存 IndexedDB · 零外泄</text>
+  <rect x="24" y="712" width="76" height="20" rx="4" fill="#1E293B"/>
+  <text x="62" y="725" text-anchor="middle" fill="#94A3B8" font-family="-apple-system,PingFang SC,sans-serif" font-size="10">导出快照</text>
+  <rect x="108" y="712" width="76" height="20" rx="4" fill="#1E293B"/>
+  <text x="146" y="725" text-anchor="middle" fill="#94A3B8" font-family="-apple-system,PingFang SC,sans-serif" font-size="10">重置数据</text>
+
+  <!-- Topbar -->
+  <rect x="212" y="0" width="1068" height="58" fill="#0E131D"/>
+  <line x1="212" y1="58" x2="1280" y2="58" stroke="#1F2937" stroke-width="1"/>
+  <text x="236" y="34" fill="#F8FAFC" font-family="-apple-system,PingFang SC,sans-serif" font-size="15" font-weight="700">观测总览</text>
+  <text x="308" y="34" fill="#64748B" font-family="ui-monospace,SFMono-Regular,monospace" font-size="11">gateway.l1hang.top · shared-core</text>
+
+  <!-- Mode Switcher Capsule -->
+  <rect x="748" y="14" width="320" height="30" rx="8" fill="#0B0E14" stroke="#1F2937"/>
+  <rect x="752" y="18" width="108" height="22" rx="6" fill="#06B6D4" fill-opacity="0.2" stroke="#06B6D4" stroke-opacity="0.5"/>
+  <text x="806" y="33" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,monospace" font-size="10.5" font-weight="700">SANDBOX DEMO</text>
+  <text x="912" y="33" text-anchor="middle" fill="#64748B" font-family="ui-monospace,SFMono-Regular,monospace" font-size="10.5">BYOK LIVE</text>
+  <text x="1010" y="33" text-anchor="middle" fill="#64748B" font-family="ui-monospace,SFMono-Regular,monospace" font-size="10.5">LOCAL GATEWAY</text>
+
+  <!-- Quick Actions -->
+  <rect x="1082" y="14" width="92" height="30" rx="7" fill="#06B6D4"/>
+  <text x="1128" y="33" text-anchor="middle" fill="#0B0E14" font-family="-apple-system,PingFang SC,sans-serif" font-size="11.5" font-weight="700">⚡ 发起测试</text>
+  <rect x="1184" y="14" width="76" height="30" rx="7" fill="#111622" stroke="#1F2937"/>
+  <text x="1222" y="33" text-anchor="middle" fill="#CBD5E1" font-family="-apple-system,PingFang SC,sans-serif" font-size="11">☀ 浅色</text>
+
+  <!-- KPI Row -->
+  <!-- Card 1 -->
+  <rect x="236" y="78" width="246" height="104" rx="10" fill="#111622" stroke="#1F2937"/>
+  <text x="254" y="102" fill="#94A3B8" font-family="-apple-system,PingFang SC,sans-serif" font-size="11.5">TTFT P95 首字延迟</text>
+  <text x="254" y="140" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,monospace" font-size="28" font-weight="700">684<tspan font-size="13" fill="#64748B"> ms</tspan></text>
+  <rect x="254" y="152" width="118" height="18" rx="4" fill="#10B981" fill-opacity="0.14"/>
+  <text x="262" y="165" fill="#34D399" font-family="ui-monospace,SFMono-Regular,monospace" font-size="10">P50: 312ms · TPS 48.2</text>
+
+  <!-- Card 2 -->
+  <rect x="498" y="78" width="246" height="104" rx="10" fill="#111622" stroke="#1F2937"/>
+  <text x="516" y="102" fill="#94A3B8" font-family="-apple-system,PingFang SC,sans-serif" font-size="11.5">今日累计费用 / 总预算</text>
+  <text x="516" y="140" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,monospace" font-size="28" font-weight="700">¥142.8<tspan font-size="13" fill="#64748B"> / ¥200</tspan></text>
+  <rect x="516" y="155" width="210" height="7" rx="3.5" fill="#1E293B"/>
+  <rect x="516" y="155" width="150" height="7" rx="3.5" fill="#F59E0B"/>
+  <text x="698" y="102" fill="#FBBF24" font-family="ui-monospace,SFMono-Regular,monospace" font-size="10.5">71.4%</text>
+
+  <!-- Card 3 -->
+  <rect x="760" y="78" width="246" height="104" rx="10" fill="#111622" stroke="#1F2937"/>
+  <text x="778" y="102" fill="#94A3B8" font-family="-apple-system,PingFang SC,sans-serif" font-size="11.5">请求成功率 / 熔断拦截</text>
+  <text x="778" y="140" fill="#10B981" font-family="ui-monospace,SFMono-Regular,monospace" font-size="28" font-weight="700">98.4<tspan font-size="14">%</tspan></text>
+  <rect x="778" y="152" width="142" height="18" rx="4" fill="#F43F5E" fill-opacity="0.14"/>
+  <text x="786" y="165" fill="#FB7185" font-family="ui-monospace,SFMono-Regular,monospace" font-size="10">429 熔断: 12 · PII 拦截: 7</text>
+
+  <!-- Card 4 -->
+  <rect x="1022" y="78" width="234" height="104" rx="10" fill="#111622" stroke="#1F2937"/>
+  <text x="1040" y="102" fill="#94A3B8" font-family="-apple-system,PingFang SC,sans-serif" font-size="11.5">Fallback 自动接管率</text>
+  <text x="1040" y="140" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,monospace" font-size="28" font-weight="700">4.2<tspan font-size="14">%</tspan></text>
+  <rect x="1040" y="152" width="150" height="18" rx="4" fill="#06B6D4" fill-opacity="0.14"/>
+  <text x="1048" y="165" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,monospace" font-size="10">Cache Hit: 23.6% 省 ¥41</text>
+
+  <!-- Main Charts Row -->
+  <!-- Left Chart: Burn-down & Cost -->
+  <rect x="236" y="200" width="668" height="252" rx="10" fill="#111622" stroke="#1F2937"/>
+  <text x="256" y="228" fill="#E2E8F0" font-family="-apple-system,PingFang SC,sans-serif" font-size="13" font-weight="600">实时 Token 成本趋势与缓存节省</text>
+  <text x="880" y="228" text-anchor="end" fill="#64748B" font-family="ui-monospace,SFMono-Regular,monospace" font-size="10.5">近 24 小时 · CNY</text>
+  <!-- Grid lines -->
+  <g stroke="#1E293B" stroke-width="1" stroke-dasharray="3,3">
+    <line x1="262" y1="262" x2="880" y2="262"/>
+    <line x1="262" y1="308" x2="880" y2="308"/>
+    <line x1="262" y1="354" x2="880" y2="354"/>
+    <line x1="262" y1="400" x2="880" y2="400"/>
+  </g>
+  <!-- Area 1 -->
+  <path d="M262 396 C320 388, 360 364, 420 350 C480 336, 520 318, 580 302 C640 286, 700 296, 760 278 C810 264, 845 270, 880 258 L880 400 L262 400 Z" fill="url(#areaCyan)"/>
+  <path d="M262 396 C320 388, 360 364, 420 350 C480 336, 520 318, 580 302 C640 286, 700 296, 760 278 C810 264, 845 270, 880 258" fill="none" stroke="#06B6D4" stroke-width="2.2"/>
+  <!-- Area 2 -->
+  <path d="M262 399 C330 394, 410 384, 490 374 C570 366, 650 352, 730 344 C800 338, 840 330, 880 326 L880 400 L262 400 Z" fill="url(#areaEmerald)"/>
+  <path d="M262 399 C330 394, 410 384, 490 374 C570 366, 650 352, 730 344 C800 338, 840 330, 880 326" fill="none" stroke="#10B981" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <!-- Legend -->
+  <rect x="262" y="418" width="10" height="4" rx="2" fill="#06B6D4"/>
+  <text x="278" y="424" fill="#94A3B8" font-family="-apple-system,PingFang SC,sans-serif" font-size="11">实际支出</text>
+  <rect x="346" y="418" width="10" height="4" rx="2" fill="#10B981"/>
+  <text x="362" y="424" fill="#94A3B8" font-family="-apple-system,PingFang SC,sans-serif" font-size="11">缓存命中节省</text>
+
+  <!-- Right Card: Upstream Circuit Breakers -->
+  <rect x="920" y="200" width="336" height="252" rx="10" fill="#111622" stroke="#1F2937"/>
+  <text x="940" y="228" fill="#E2E8F0" font-family="-apple-system,PingFang SC,sans-serif" font-size="13" font-weight="600">上游模型熔断器状态</text>
+
+  <!-- Provider 1 -->
+  <rect x="940" y="246" width="296" height="54" rx="8" fill="#0B0E14" stroke="#F43F5E" stroke-opacity="0.5"/>
+  <circle cx="956" cy="266" r="4" fill="#F43F5E"/>
+  <text x="968" y="270" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,monospace" font-size="12" font-weight="600">deepseek-chat</text>
+  <rect x="1166" y="256" width="56" height="19" rx="4" fill="#F43F5E" fill-opacity="0.18"/>
+  <text x="1194" y="269" text-anchor="middle" fill="#FB7185" font-family="ui-monospace,SFMono-Regular,monospace" font-size="9.5" font-weight="700">OPEN</text>
+  <text x="968" y="289" fill="#64748B" font-family="-apple-system,PingFang SC,sans-serif" font-size="10.5">故障注入中: 模拟 429 限流 · 18s 后半开探测</text>
+
+  <!-- Provider 2 -->
+  <rect x="940" y="310" width="296" height="54" rx="8" fill="#0B0E14" stroke="#1F2937"/>
+  <circle cx="956" cy="330" r="4" fill="#10B981"/>
+  <text x="968" y="334" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,monospace" font-size="12" font-weight="600">Qwen2.5-72B-Instruct</text>
+  <rect x="1158" y="320" width="64" height="19" rx="4" fill="#10B981" fill-opacity="0.16"/>
+  <text x="1190" y="333" text-anchor="middle" fill="#34D399" font-family="ui-monospace,SFMono-Regular,monospace" font-size="9.5" font-weight="700">CLOSED</text>
+  <text x="968" y="353" fill="#64748B" font-family="-apple-system,PingFang SC,sans-serif" font-size="10.5">SiliconFlow · 正在自动接管主流量 · P95 540ms</text>
+
+  <!-- Provider 3 -->
+  <rect x="940" y="374" width="296" height="54" rx="8" fill="#0B0E14" stroke="#1F2937"/>
+  <circle cx="956" cy="394" r="4" fill="#F59E0B"/>
+  <text x="968" y="398" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,monospace" font-size="12" font-weight="600">glm-4-plus (兜底)</text>
+  <rect x="1144" y="384" width="78" height="19" rx="4" fill="#F59E0B" fill-opacity="0.16"/>
+  <text x="1183" y="397" text-anchor="middle" fill="#FBBF24" font-family="ui-monospace,SFMono-Regular,monospace" font-size="9.5" font-weight="700">HALF-OPEN</text>
+  <text x="968" y="417" fill="#64748B" font-family="-apple-system,PingFang SC,sans-serif" font-size="10.5">智谱开放平台 · 末级容灾节点 · 待命中</text>
+
+  <!-- Bottom Table: Recent Traces -->
+  <rect x="236" y="470" width="1020" height="268" rx="10" fill="#111622" stroke="#1F2937"/>
+  <text x="256" y="498" fill="#E2E8F0" font-family="-apple-system,PingFang SC,sans-serif" font-size="13" font-weight="600">实时全链路 Trace 列表</text>
+  <text x="1236" y="498" text-anchor="end" fill="#22D3EE" font-family="-apple-system,PingFang SC,sans-serif" font-size="11.5">点击任意行展开 Waterfall 瀑布流 →</text>
+
+  <!-- Header -->
+  <rect x="236" y="512" width="1020" height="30" fill="#0E131D"/>
+  <g fill="#64748B" font-family="ui-monospace,SFMono-Regular,monospace" font-size="10.5">
+    <text x="256" y="531">TRACE ID</text>
+    <text x="396" y="531">租户 / 虚拟 KEY</text>
+    <text x="580" y="531">路由结果</text>
+    <text x="790" y="531">安全策略</text>
+    <text x="916" y="531">TTFT / 总耗时</text>
+    <text x="1064" y="531">TOKEN / 费用</text>
+    <text x="1186" y="531">状态</text>
+  </g>
+
+  <!-- Row 1 -->
+  <line x1="236" y1="586" x2="1256" y2="586" stroke="#1F2937"/>
+  <g font-family="ui-monospace,SFMono-Regular,monospace" font-size="11.5">
+    <text x="256" y="569" fill="#22D3EE">trc_8f2a9c</text>
+    <text x="396" y="569" fill="#E2E8F0" font-family="-apple-system,PingFang SC,sans-serif">智能客服组 · sk-gw-cs01</text>
+    <text x="580" y="569" fill="#FBBF24">fallback → Qwen2.5-72B</text>
+    <text x="790" y="569" fill="#34D399">PASS</text>
+    <text x="916" y="569" fill="#CBD5E1">482 / 1,240ms</text>
+    <text x="1064" y="569" fill="#CBD5E1">924 · ¥0.0046</text>
+  </g>
+  <rect x="1182" y="555" width="52" height="20" rx="4" fill="#10B981" fill-opacity="0.16"/>
+  <text x="1208" y="569" text-anchor="middle" fill="#34D399" font-family="ui-monospace,SFMono-Regular,monospace" font-size="10">200 OK</text>
+
+  <!-- Row 2 -->
+  <line x1="236" y1="630" x2="1256" y2="630" stroke="#1F2937"/>
+  <g font-family="ui-monospace,SFMono-Regular,monospace" font-size="11.5">
+    <text x="256" y="613" fill="#22D3EE">trc_7b1d02</text>
+    <text x="396" y="613" fill="#E2E8F0" font-family="-apple-system,PingFang SC,sans-serif">政企法务组 · sk-gw-lg09</text>
+    <text x="580" y="613" fill="#CBD5E1">deepseek-chat</text>
+    <text x="790" y="613" fill="#FBBF24">MASK (手机号)</text>
+    <text x="916" y="613" fill="#CBD5E1">298 / 910ms</text>
+    <text x="1064" y="613" fill="#CBD5E1">642 · ¥0.0019</text>
+  </g>
+  <rect x="1182" y="599" width="52" height="20" rx="4" fill="#10B981" fill-opacity="0.16"/>
+  <text x="1208" y="613" text-anchor="middle" fill="#34D399" font-family="ui-monospace,SFMono-Regular,monospace" font-size="10">200 OK</text>
+
+  <!-- Row 3 -->
+  <line x1="236" y1="674" x2="1256" y2="674" stroke="#1F2937"/>
+  <g font-family="ui-monospace,SFMono-Regular,monospace" font-size="11.5">
+    <text x="256" y="657" fill="#FB7185">trc_6c4e18</text>
+    <text x="396" y="657" fill="#E2E8F0" font-family="-apple-system,PingFang SC,sans-serif">研发效能组 · sk-gw-rd04</text>
+    <text x="580" y="657" fill="#64748B">— (已前置阻断)</text>
+    <text x="790" y="657" fill="#FB7185">BUDGET CAP</text>
+    <text x="916" y="657" fill="#CBD5E1">— / 4ms</text>
+    <text x="1064" y="657" fill="#64748B">0 · ¥0.0000</text>
+  </g>
+  <rect x="1174" y="643" width="60" height="20" rx="4" fill="#F43F5E" fill-opacity="0.18"/>
+  <text x="1204" y="657" text-anchor="middle" fill="#FB7185" font-family="ui-monospace,SFMono-Regular,monospace" font-size="10">429 熔断</text>
+
+  <!-- Row 4 -->
+  <g font-family="ui-monospace,SFMono-Regular,monospace" font-size="11.5">
+    <text x="256" y="701" fill="#22D3EE">trc_5a90f3</text>
+    <text x="396" y="701" fill="#E2E8F0" font-family="-apple-system,PingFang SC,sans-serif">财务审核组 · sk-gw-fn02</text>
+    <text x="580" y="701" fill="#34D399">CACHE HIT</text>
+    <text x="790" y="701" fill="#34D399">PASS</text>
+    <text x="916" y="701" fill="#CBD5E1">6 / 8ms</text>
+    <text x="1064" y="701" fill="#34D399">0 · ¥0.0000</text>
+  </g>
+  <rect x="1182" y="687" width="52" height="20" rx="4" fill="#06B6D4" fill-opacity="0.16"/>
+  <text x="1208" y="701" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,monospace" font-size="10">200 HIT</text>
+</svg>

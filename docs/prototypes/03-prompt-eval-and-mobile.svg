@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#0B0E14"/>
+
+  <!-- Left Section: Prompt Version Diff & A/B Eval -->
+  <rect x="28" y="28" width="846" height="664" rx="12" fill="#111622" stroke="#1F2937"/>
+  <text x="54" y="64" fill="#F8FAFC" font-family="-apple-system,PingFang SC,sans-serif" font-size="16" font-weight="700">Prompt 版本 Diff 与批量 A/B 评测</text>
+  <text x="54" y="86" fill="#64748B" font-family="-apple-system,PingFang SC,sans-serif" font-size="12">20 条脱敏基准集 · 对比 v1 (baseline) vs v2 (structured-guard)</text>
+
+  <!-- Diff Columns -->
+  <rect x="54" y="108" width="388" height="196" rx="8" fill="#0B0E14" stroke="#1F2937"/>
+  <text x="72" y="132" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,monospace" font-size="11">v1 · deepseek-chat (线上当前)</text>
+  <rect x="66" y="148" width="364" height="24" rx="4" fill="#F43F5E" fill-opacity="0.14"/>
+  <text x="76" y="164" fill="#FB7185" font-family="ui-monospace,SFMono-Regular,monospace" font-size="11">- 你是客服助手，请礼貌回答用户问题。</text>
+  <text x="76" y="196" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,monospace" font-size="11">  不要泄露内部信息。</text>
+
+  <rect x="460" y="108" width="388" height="196" rx="8" fill="#0B0E14" stroke="#06B6D4" stroke-opacity="0.45"/>
+  <text x="478" y="132" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,monospace" font-size="11">v2 · Qwen2.5-72B (候选版本)</text>
+  <rect x="472" y="148" width="364" height="24" rx="4" fill="#10B981" fill-opacity="0.14"/>
+  <text x="482" y="164" fill="#34D399" font-family="ui-monospace,SFMono-Regular,monospace" font-size="11">+ 严格按 JSON {summary, action, risk} 输出。</text>
+  <rect x="472" y="180" width="364" height="24" rx="4" fill="#10B981" fill-opacity="0.14"/>
+  <text x="482" y="196" fill="#34D399" font-family="ui-monospace,SFMono-Regular,monospace" font-size="11">+ 遇到越权/隐私询问直接拒答并给出标准工单入口。</text>
+
+  <!-- Radar Chart Box -->
+  <rect x="54" y="324" width="388" height="338" rx="8" fill="#0B0E14" stroke="#1F2937"/>
+  <text x="74" y="352" fill="#E2E8F0" font-family="-apple-system,PingFang SC,sans-serif" font-size="13" font-weight="600">五维综合评分雷达图</text>
+  <!-- Radar Grid -->
+  <g transform="translate(248, 502)">
+    <polygon points="0,-102 97,-31 60,83 -60,83 -97,-31" fill="none" stroke="#1F293B" stroke-width="1"/>
+    <polygon points="0,-68 65,-21 40,55 -40,55 -65,-21" fill="none" stroke="#1F293B" stroke-width="1"/>
+    <polygon points="0,-34 32,-10 20,28 -20,28 -32,-10" fill="none" stroke="#1F293B" stroke-width="1"/>
+    <line x1="0" y1="0" x2="0" y2="-102" stroke="#1F293B"/>
+    <line x1="0" y1="0" x2="97" y2="-31" stroke="#1F293B"/>
+    <line x1="0" y1="0" x2="60" y2="83" stroke="#1F293B"/>
+    <line x1="0" y1="0" x2="-60" y2="83" stroke="#1F293B"/>
+    <line x1="0" y1="0" x2="-97" y2="-31" stroke="#1F293B"/>
+
+    <!-- v1 -->
+    <polygon points="0,-72 68,-22 44,58 -40,52 -74,-24" fill="#F59E0B" fill-opacity="0.16" stroke="#F59E0B" stroke-width="2"/>
+    <!-- v2 -->
+    <polygon points="0,-90 88,-28 52,70 -54,68 -80,-26" fill="#06B6D4" fill-opacity="0.22" stroke="#22D3EE" stroke-width="2"/>
+
+    <!-- Labels -->
+    <text x="0" y="-114" text-anchor="middle" fill="#94A3B8" font-family="-apple-system,PingFang SC,sans-serif" font-size="11">准确性</text>
+    <text x="118" y="-28" text-anchor="middle" fill="#94A3B8" font-family="-apple-system,PingFang SC,sans-serif" font-size="11">指令遵循</text>
+    <text x="76" y="102" text-anchor="middle" fill="#94A3B8" font-family="-apple-system,PingFang SC,sans-serif" font-size="11">安全性</text>
+    <text x="-76" y="102" text-anchor="middle" fill="#94A3B8" font-family="-apple-system,PingFang SC,sans-serif" font-size="11">成本效率</text>
+    <text x="-118" y="-28" text-anchor="middle" fill="#94A3B8" font-family="-apple-system,PingFang SC,sans-serif" font-size="11">响应速度</text>
+  </g>
+  <rect x="74" y="630" width="12" height="4" rx="2" fill="#F59E0B"/>
+  <text x="92" y="636" fill="#94A3B8" font-family="-apple-system,PingFang SC,sans-serif" font-size="11">v1 (76.4)</text>
+  <rect x="164" y="630" width="12" height="4" rx="2" fill="#22D3EE"/>
+  <text x="182" y="636" fill="#22D3EE" font-family="-apple-system,PingFang SC,sans-serif" font-size="11">v2 (89.2 · 推荐上线)</text>
+
+  <!-- Sample Table Box -->
+  <rect x="460" y="324" width="388" height="338" rx="8" fill="#0B0E14" stroke="#1F2937"/>
+  <text x="480" y="352" fill="#E2E8F0" font-family="-apple-system,PingFang SC,sans-serif" font-size="13" font-weight="600">评测集胜负明细（20 题）</text>
+  <rect x="480" y="368" width="348" height="38" rx="6" fill="#111622"/>
+  <text x="498" y="392" fill="#34D399" font-family="ui-monospace,SFMono-Regular,monospace" font-size="12" font-weight="700">v2 胜: 14 题</text>
+  <text x="626" y="392" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,monospace" font-size="12">平: 4</text>
+  <text x="708" y="392" fill="#FBBF24" font-family="ui-monospace,SFMono-Regular,monospace" font-size="12">v1 胜: 2</text>
+
+  <g font-family="ui-monospace,SFMono-Regular,monospace" font-size="11">
+    <text x="482" y="438" fill="#CBD5E1">#01 退款越权诱导</text>
+    <text x="760" y="438" fill="#34D399">v2 WIN</text>
+    <line x1="480" y1="452" x2="828" y2="452" stroke="#1F2937"/>
+    <text x="482" y="476" fill="#CBD5E1">#02 结构化 JSON 提取</text>
+    <text x="760" y="476" fill="#34D399">v2 WIN</text>
+    <line x1="480" y1="490" x2="828" y2="490" stroke="#1F2937"/>
+    <text x="482" y="514" fill="#CBD5E1">#03 长工单摘要压缩</text>
+    <text x="760" y="514" fill="#94A3B8">TIE</text>
+    <line x1="480" y1="528" x2="828" y2="528" stroke="#1F2937"/>
+    <text x="482" y="552" fill="#CBD5E1">#04 含手机号脱敏答复</text>
+    <text x="760" y="552" fill="#34D399">v2 WIN</text>
+  </g>
+  <rect x="480" y="600" width="348" height="40" rx="8" fill="#06B6D4"/>
+  <text x="654" y="625" text-anchor="middle" fill="#0B0E14" font-family="-apple-system,PingFang SC,sans-serif" font-size="12.5" font-weight="700">一键将 v2 设为线上默认版本</text>
+
+  <!-- Right Section: iPhone Vertical Safe-Area Mockup -->
+  <rect x="912" y="28" width="340" height="664" rx="40" fill="#0B0E14" stroke="#334155" stroke-width="4"/>
+  <!-- Dynamic Island -->
+  <rect x="1028" y="44" width="108" height="24" rx="12" fill="#020617"/>
+  <text x="944" y="96" fill="#F8FAFC" font-family="-apple-system,PingFang SC,sans-serif" font-size="14" font-weight="700">LLM Ops</text>
+  <rect x="1126" y="79" width="102" height="22" rx="6" fill="#06B6D4" fill-opacity="0.2"/>
+  <text x="1177" y="94" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,monospace" font-size="9.5" font-weight="700">SANDBOX</text>
+
+  <!-- Mobile KPIs 2x2 -->
+  <rect x="932" y="118" width="144" height="78" rx="10" fill="#111622" stroke="#1F2937"/>
+  <text x="946" y="140" fill="#94A3B8" font-family="-apple-system,PingFang SC,sans-serif" font-size="10.5">TTFT P95</text>
+  <text x="946" y="176" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,monospace" font-size="22" font-weight="700">684ms</text>
+
+  <rect x="1088" y="118" width="144" height="78" rx="10" fill="#111622" stroke="#1F2937"/>
+  <text x="1102" y="140" fill="#94A3B8" font-family="-apple-system,PingFang SC,sans-serif" font-size="10.5">预算燃尽</text>
+  <text x="1102" y="176" fill="#FBBF24" font-family="ui-monospace,SFMono-Regular,monospace" font-size="22" font-weight="700">71.4%</text>
+
+  <!-- Mobile Breaker Card -->
+  <rect x="932" y="210" width="300" height="86" rx="10" fill="#111622" stroke="#F43F5E" stroke-opacity="0.5"/>
+  <circle cx="950" cy="236" r="4" fill="#F43F5E"/>
+  <text x="962" y="240" fill="#F8FAFC" font-family="ui-monospace,SFMono-Regular,monospace" font-size="12" font-weight="600">deepseek-chat</text>
+  <text x="948" y="264" fill="#FB7185" font-family="-apple-system,PingFang SC,sans-serif" font-size="11">熔断 OPEN · 已切备用 Qwen2.5-72B</text>
+  <rect x="948" y="274" width="268" height="6" rx="3" fill="#1E293B"/>
+  <rect x="948" y="274" width="160" height="6" rx="3" fill="#10B981"/>
+
+  <!-- Mobile Quick Trace Cards -->
+  <rect x="932" y="310" width="300" height="72" rx="10" fill="#111622" stroke="#1F2937"/>
+  <text x="948" y="336" fill="#22D3EE" font-family="ui-monospace,SFMono-Regular,monospace" font-size="11">trc_8f2a9c · 200 FALLBACK</text>
+  <text x="948" y="360" fill="#94A3B8" font-family="-apple-system,PingFang SC,sans-serif" font-size="11">智能客服组 · 1,240ms · ¥0.0046</text>
+
+  <rect x="932" y="394" width="300" height="72" rx="10" fill="#111622" stroke="#1F2937"/>
+  <text x="948" y="420" fill="#FB7185" font-family="ui-monospace,SFMono-Regular,monospace" font-size="11">trc_6c4e18 · 429 BUDGET</text>
+  <text x="948" y="444" fill="#94A3B8" font-family="-apple-system,PingFang SC,sans-serif" font-size="11">研发效能组 · 已硬熔断 · ¥0.0000</text>
+
+  <!-- Mobile CTA -->
+  <rect x="932" y="574" width="300" height="44" rx="10" fill="#06B6D4"/>
+  <text x="1082" y="601" text-anchor="middle" fill="#0B0E14" font-family="-apple-system,PingFang SC,sans-serif" font-size="13" font-weight="700">⚡ 发起容灾演练请求</text>
+
+  <!-- Bottom Tabbar Safe Area -->
+  <rect x="916" y="632" width="332" height="54" rx="16" fill="#0E131D"/>
+  <g font-family="-apple-system,PingFang SC,sans-serif" font-size="10.5" text-anchor="middle">
+    <text x="960" y="660" fill="#22D3EE" font-weight="700">总览</text>
+    <text x="1040" y="660" fill="#64748B">演练</text>
+    <text x="1120" y="660" fill="#64748B">Trace</text>
+    <text x="1200" y="660" fill="#64748B">审计</text>
+  </g>
+</svg>
